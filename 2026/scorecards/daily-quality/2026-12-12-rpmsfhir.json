@@ -1,0 +1,130 @@
+{
+  "schema": "daily-quality-rotate/v1",
+  "day": "2026-12-12",
+  "stamp": "20261212T051936Z",
+  "host": "rpmsfhir",
+  "base": "https://rpmsfhir.vistaplex.org",
+  "verdict": "PASS",
+  "populationIndexed": 1169,
+  "popidxDistinctCodes": 1205,
+  "reevalRan": false,
+  "measures": {
+    "CMS165v14": {
+      "ippCount": "ippCount=100"
+    },
+    "CMS122v14": {
+      "ippCount": "ippCount=24"
+    },
+    "CMS130v14": {
+      "ippCount": "ippCount=177"
+    },
+    "CMS125v14": {
+      "ippCount": "ippCount=91"
+    },
+    "CMS138v14": {
+      "ippCount": "ippCount=200"
+    },
+    "CMS2v15": {
+      "ippCount": "ippCount=200"
+    },
+    "skipped": {}
+  },
+  "checks": [
+    {
+      "status": "pass",
+      "key": "fhir-metadata",
+      "detail": "HTTP 200"
+    },
+    {
+      "status": "pass",
+      "key": "popidx",
+      "detail": "populationIndexed=1169 popidxDistinctCodes=1205"
+    },
+    {
+      "status": "pass",
+      "key": "c0x-presets",
+      "detail": "6 active measure presets present"
+    },
+    {
+      "status": "pass",
+      "key": "ipp-CMS165v14",
+      "detail": "ippCount=100"
+    },
+    {
+      "status": "pass",
+      "key": "ipp-CMS122v14",
+      "detail": "ippCount=24"
+    },
+    {
+      "status": "pass",
+      "key": "ipp-CMS130v14",
+      "detail": "ippCount=177"
+    },
+    {
+      "status": "pass",
+      "key": "ipp-CMS125v14",
+      "detail": "ippCount=91"
+    },
+    {
+      "status": "pass",
+      "key": "ipp-CMS138v14",
+      "detail": "ippCount=200"
+    },
+    {
+      "status": "pass",
+      "key": "ipp-CMS2v15",
+      "detail": "ippCount=200"
+    },
+    {
+      "status": "pass",
+      "key": "sum-CMS165v14",
+      "detail": "36/36/22/5"
+    },
+    {
+      "status": "pass",
+      "key": "sum-CMS122v14",
+      "detail": "42/42/10/0"
+    },
+    {
+      "status": "pass",
+      "key": "sum-CMS130v14",
+      "detail": "7/7/7/0"
+    },
+    {
+      "status": "pass",
+      "key": "sum-CMS125v14",
+      "detail": "3/3/3/0"
+    },
+    {
+      "status": "pass",
+      "key": "sum-CMS138v14",
+      "detail": "16/16/13/0"
+    },
+    {
+      "status": "pass",
+      "key": "sum-CMS2v15",
+      "detail": "12/12/10/0"
+    },
+    {
+      "status": "pass",
+      "key": "reeval-skipped",
+      "detail": "QUALITY_REEVAL not requested for rpmsfhir"
+    },
+    {
+      "status": "pass",
+      "key": "json-1168",
+      "detail": "strict Bundle parse OK"
+    },
+    {
+      "status": "pass",
+      "key": "json-1156",
+      "detail": "strict Bundle parse OK"
+    },
+    {
+      "status": "pass",
+      "key": "json-1155",
+      "detail": "strict Bundle parse OK"
+    }
+  ],
+  "command": "./scripts/daily-quality-rotate.sh rpmsfhir"
+}
