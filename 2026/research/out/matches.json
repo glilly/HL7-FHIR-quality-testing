@@ -49,7 +49,7 @@
    "confirmation": {
     "criterion": "a1c",
     "rule": "latest HbA1c (LOINC 4548-4) >= 8.0%",
-    "ranAt": "2026-12-13T06:24:45Z",
+    "ranAt": "2026-12-20T06:30:49Z",
     "node": "https://devfhir.vistaplex.org",
     "perPatient": {
      "101109": {
@@ -82,6 +82,7 @@
     "poolScan": {
      "poolWithA1c": 35,
      "latestOverThreshold": {
+      "100922": 9.6,
       "101095": 9.5,
       "101096": 9.5,
       "101098": 9.5,
