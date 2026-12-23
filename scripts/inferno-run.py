@@ -85,15 +85,19 @@ def main() -> int:
     out = pathlib.Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     ui = args.ui_base.rstrip('/')
+    session_url = f'{ui}/{args.test_suite_id}/{session_id}'
     out.write_text(json.dumps({
         'session_id': session_id,
         'run_id': run_id,
         'api': args.api,
+        'test_suite_id': args.test_suite_id,
+        'test_group_id': args.suite,
         'url': args.url,
         'patient_ids': args.patient_ids,
         'status': status,
         'results': results,
-        'session_url': f'{ui}/{args.test_suite_id}/{session_id}',
+        'session_url': session_url,
+        'ui_base': ui,
     }, indent=2, sort_keys=True) + '\n')
     log(f'OUT={out}')
     log(f'SESSION_URL={ui}/{args.test_suite_id}/{session_id}')
