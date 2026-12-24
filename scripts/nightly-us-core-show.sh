@@ -10,6 +10,8 @@
 #   2026/scorecards/inferno/nightly-us-core/YYYY-MM-DD-showfhir.json
 #   2026/scorecards/inferno/nightly-us-core/YYYY-MM-DD-showfhir.md
 #
+# A run Inferno never finishes also fails the night, reported as INCOMPLETE.
+#
 #   ./scripts/nightly-us-core-show.sh
 #   US_CORE_NIGHTLY_DRY=1 ./scripts/nightly-us-core-show.sh
 set -euo pipefail
@@ -46,13 +48,23 @@ data = json.load(open(out))
 results = data.get("results") or []
 counts = Counter(r.get("result") or "unknown" for r in results)
 
+# inferno-run.py saves whatever exists when its timeout expires. A run that
+# Inferno never finished is incomplete: its missing tests are not failures.
+def run_state(path):
+    status = json.load(open(path)).get("status") or {}
+    return str(status.get("status") or status.get("state") or "").lower()
+
+UNFINISHED = {"queued", "running", "waiting"}
+state = run_state(out)
+incomplete = state in UNFINISHED
+
 def test_ids(path):
     body = json.load(open(path))
     return {r.get("test_id") for r in (body.get("results") or []) if r.get("test_id")}
 
 current = test_ids(out)
 priors = sorted(p for p in Path(out_dir).glob("*.json") if p.resolve() != Path(out).resolve())
-prior = priors[-1] if priors else None
+prior = next((p for p in reversed(priors) if run_state(p) not in UNFINISHED), None)
 if prior is None:
     baseline = Path(root) / "2026/scorecards/inferno/2026-11-10-showfhir-us-core-v610-step7.json"
     if baseline.is_file():
@@ -66,7 +78,14 @@ if prior is not None:
     compared = prior.name
 md = Path(out).with_suffix(".md")
 lines = ["", "## Suite delta", "", f"Compared with `{compared}`.", ""]
-if prior is None:
+if incomplete:
+    lines = [
+        "", "## Incomplete run", "",
+        f"Inferno still reported this run as `{state}` at the timeout, with "
+        f"{len(results)} results. Tests without a result are not failures. "
+        "Suite delta not computed.",
+    ]
+elif prior is None:
     lines.append("- No earlier scorecard to compare.")
 elif not added and not removed:
     lines.append(f"- No change in test ids ({len(current)}).")
@@ -79,12 +98,13 @@ lines.append("")
 md.write_text(md.read_text() + "\n".join(lines))
 print(
     "us-core-show "
+    + (f"INCOMPLETE (Inferno run still {state} at timeout) " if incomplete else "") +
     f"pass={counts['pass']} fail={counts['fail']} "
     f"error={counts['error']} skip={counts['skip']} n={len(results)} "
     f"session={data.get('session_url','')}"
 )
 # 505 rows was the green Show suite on 2026-11-10. Fewer means the run
 # stopped early. A new hosted test still passes when its result is pass.
-if counts["fail"] or counts["error"] or counts["skip"] or len(results) < 500:
+if incomplete or counts["fail"] or counts["error"] or counts["skip"] or len(results) < 500:
     sys.exit(1)
 PY
