@@ -16,7 +16,11 @@
 #   2026/scorecards/inferno/nightly/YYYY-MM-DD-<host>.json
 #   2026/scorecards/inferno/nightly/YYYY-MM-DD-<host>.md
 #
-# A run Inferno never finishes also fails the night, reported as INCOMPLETE.
+# If Inferno goes 10 minutes without a new result, the run starts over once in
+# a new session and the report says so. A finished run's longest gap so far is
+# about 5 minutes. Both attempts share the 5400-second limit, because the lane
+# stops this script at 5700. A run Inferno still never finishes fails the
+# night, reported as INCOMPLETE.
 #
 #   ./scripts/nightly-inferno-rotate.sh
 #   INFERNO_ROTATE_HOST=iris2 ./scripts/nightly-inferno-rotate.sh
@@ -76,6 +80,7 @@ python3 "$ROOT/scripts/inferno-run.py" \
   --title "nightly ${HOST} ZZ cohort ${DAY}" \
   --poll-seconds 20 \
   --timeout-seconds 5400 \
+  --stall-restart-seconds 600 \
   --out "$OUT"
 python3 "$ROOT/scripts/summarize-inferno.py" "$OUT"
 python3 - "$OUT" "$ROOT" "$OUT_DIR" "$HOST" <<'PY'
@@ -139,6 +144,14 @@ else:
     for label, ids in (("added", sorted(added)), ("removed", sorted(removed))):
         for tid in ids:
             lines.append(f"- {label}: `{tid}`")
+restarts = data.get("restarts") or []
+if restarts:
+    lines += ["", "## Restarted", ""]
+    for r in restarts:
+        lines.append(
+            f"- Inferno stopped producing results (last at `{r.get('last_result_at')}`), "
+            f"so the run was started over. Abandoned session: {r['session_url']}"
+        )
 lines.append("")
 md.write_text(md.read_text() + "\n".join(lines))
 print(
@@ -146,7 +159,7 @@ print(
     + (f"INCOMPLETE (Inferno run still {state} at timeout) " if incomplete else "") +
     f"host={host} pass={counts['pass']} fail={counts['fail']} "
     f"error={counts['error']} skip={counts['skip']} n={len(results)} "
-    f"suite={suite} session={data.get('session_url','')}"
+    f"suite={suite} restarts={len(restarts)} session={data.get('session_url','')}"
 )
 if incomplete or counts["fail"] or counts["error"] or counts["skip"] or len(results) < 498:
     sys.exit(1)

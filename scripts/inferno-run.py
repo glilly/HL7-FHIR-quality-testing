@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run Inferno US Quality Core sessions (hosted or local) and save result JSON."""
 from __future__ import annotations
-import argparse, json, pathlib, time, urllib.error, urllib.request
+import argparse, json, pathlib, time, urllib.error, urllib.parse, urllib.request
 
 DEFAULT_API = 'https://inferno.healthit.gov/suites/api'
 DEFAULT_UI = 'https://inferno.healthit.gov/suites'
@@ -45,40 +45,67 @@ def main() -> int:
     p.add_argument('--out', default='2026/scorecards/inferno/latest.json')
     p.add_argument('--poll-seconds', type=int, default=10)
     p.add_argument('--timeout-seconds', type=int, default=1800)
+    p.add_argument(
+        '--stall-restart-seconds', type=int, default=0,
+        help='Start over once, in a new session, if no new result appears for this long. 0 is off.',
+    )
     args = p.parse_args()
 
     def log(msg: str) -> None:
         print(msg, flush=True)
 
-    log(f'Creating session via {args.api} …')
-    session = request(args.api, 'POST', '/test_sessions', {
-        'test_suite_id': args.test_suite_id,
-        'title': args.title,
-    })
-    session_id = session.get('id') or session.get('test_session', {}).get('id')
-    if not session_id:
-        raise SystemExit(f'Could not determine session id: {session}')
-    log(f'SESSION={session_id}')
+    def start() -> tuple[str, str, dict]:
+        log(f'Creating session via {args.api} …')
+        session = request(args.api, 'POST', '/test_sessions', {
+            'test_suite_id': args.test_suite_id,
+            'title': args.title,
+        })
+        session_id = session.get('id') or session.get('test_session', {}).get('id')
+        if not session_id:
+            raise SystemExit(f'Could not determine session id: {session}')
+        log(f'SESSION={session_id}')
 
-    log('Starting test run …')
-    run = request(args.api, 'POST', '/test_runs', {
-        'test_session_id': session_id,
-        'test_group_id': args.suite,
-        'inputs': inputs(args.url, args.patient_ids),
-    })
-    run_id = run.get('id') or run.get('test_run', {}).get('id')
-    if not run_id:
-        raise SystemExit(f'Could not determine run id: {run}')
-    log(f'RUN={run_id}')
+        log('Starting test run …')
+        run = request(args.api, 'POST', '/test_runs', {
+            'test_session_id': session_id,
+            'test_group_id': args.suite,
+            'inputs': inputs(args.url, args.patient_ids),
+        })
+        run_id = run.get('id') or run.get('test_run', {}).get('id')
+        if not run_id:
+            raise SystemExit(f'Could not determine run id: {run}')
+        log(f'RUN={run_id}')
+        return session_id, run_id, run
 
+    session_id, run_id, status = start()
     deadline = time.time() + args.timeout_seconds
-    status = run
+    restarts: list[dict] = []
+    newest, moved = '', time.time()
     while time.time() < deadline:
-        status = request(args.api, 'GET', f'/test_runs/{run_id}')
+        watching = args.stall_restart_seconds > 0 and not restarts
+        path = f'/test_runs/{run_id}'
+        if watching:
+            # Ask only for results newer than the last one seen.
+            after = newest or '1970-01-01T00:00:00Z'
+            path += '?' + urllib.parse.urlencode({'include_results': 'true', 'after': after})
+        status = request(args.api, 'GET', path)
+        fresh = status.pop('results', None) or []
         state = str(status.get('status') or status.get('state') or '').lower()
         log(f'poll status={state or "?"}')
         if state in {'done', 'completed', 'complete', 'cancelled', 'canceled', 'errored', 'error'}:
             break
+        if watching:
+            latest = max([r.get('created_at') or '' for r in fresh] + [newest])
+            if latest > newest:
+                newest, moved = latest, time.time()
+            elif time.time() - moved >= args.stall_restart_seconds:
+                old_url = f"{args.ui_base.rstrip('/')}/{args.test_suite_id}/{session_id}"
+                log(f'STALLED no new result in {args.stall_restart_seconds}s; restarting once. OLD={old_url}')
+                restarts.append({
+                    'session_id': session_id, 'run_id': run_id,
+                    'session_url': old_url, 'last_result_at': newest or None,
+                })
+                session_id, run_id, status = start()
         time.sleep(args.poll_seconds)
 
     results = request(args.api, 'GET', f'/test_runs/{run_id}/results')
@@ -96,6 +123,7 @@ def main() -> int:
         'patient_ids': args.patient_ids,
         'status': status,
         'results': results,
+        'restarts': restarts,
         'session_url': session_url,
         'ui_base': ui,
     }, indent=2, sort_keys=True) + '\n')
