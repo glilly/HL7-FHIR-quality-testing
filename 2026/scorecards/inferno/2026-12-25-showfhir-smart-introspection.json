@@ -1,0 +1,966 @@
+{
+ "session_id": "2WVyk5hOFFc",
+ "session_url": "https://inferno.healthit.gov/suites/smart_stu2_2/2WVyk5hOFFc",
+ "suite": "smart_stu2_2",
+ "group": "smart_stu2_2-smart_token_introspection_stu2_2",
+ "state": "done",
+ "smart_base": "https://showfhir.vistaplex.org/smart",
+ "dfn": "101258",
+ "results": [
+  {
+   "id": "cec32b84-ca83-4180-b774-3a298b19524b",
+   "created_at": "2026-12-25T15:28:47.852+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "messages": [
+    {
+     "message": "Inferno redirecting browser to https://showfhir.vistaplex.org/smart/authorize?response_type=code&client_id=inferno-show&redirect_uri=https%3A%2F%2Finferno.healthit.gov%2Fsuites%2Fcustom%2Fsmart_stu2_2%2Fredirect&scope=launch%2Fpatient+openid+fhirUser+offline_access+patient%2F*.rs&state=ea06a119-3533-4c3e-aac6-c74361900ffa&aud=https%3A%2F%2Fshowfhir.vistaplex.org%2Fsmart%2Ffhir&code_challenge=ekAviT_SdrkQkIDwSoNMuCN-S-laG0ZSdKpJUkpqQ-g&code_challenge_method=S256.",
+     "type": "info"
+    }
+   ],
+   "optional": false,
+   "outputs": [
+    {
+     "name": "standalone_state",
+     "type": "text",
+     "value": "ea06a119-3533-4c3e-aac6-c74361900ffa"
+    },
+    {
+     "name": "pkce_code_verifier",
+     "type": "text",
+     "value": "5983b0b3-8e06-464c-93b4-699340d67bce-740b35fb-b8f2-4da5-81df-d8ef7eb22539"
+    },
+    {
+     "name": "pkce_code_challenge",
+     "type": "text",
+     "value": "ekAviT_SdrkQkIDwSoNMuCN-S-laG0ZSdKpJUkpqQ-g"
+    },
+    {
+     "name": "authorization_url",
+     "type": "text",
+     "value": "https://showfhir.vistaplex.org/smart/authorize?response_type=code&client_id=inferno-show&redirect_uri=https%3A%2F%2Finferno.healthit.gov%2Fsuites%2Fcustom%2Fsmart_stu2_2%2Fredirect&scope=launch%2Fpatient+openid+fhirUser+offline_access+patient%2F*.rs&state=ea06a119-3533-4c3e-aac6-c74361900ffa&aud=https%3A%2F%2Fshowfhir.vistaplex.org%2Fsmart%2Ffhir&code_challenge=ekAviT_SdrkQkIDwSoNMuCN-S-laG0ZSdKpJUkpqQ-g&code_challenge_method=S256"
+    }
+   ],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_standalone_launch_stu2_2-smart_app_redirect_stu2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:49.750+00:00"
+  },
+  {
+   "id": "cffa9bd1-dfc2-4598-b57c-5c941f0ac419",
+   "created_at": "2026-12-25T15:28:47.876+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "label": "FHIR Endpoint",
+     "description": "URL of the FHIR endpoint used by SMART applications",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "label": "Standalone Launch Credentials",
+     "description": null,
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    },
+    {
+     "name": "custom_authorization_header",
+     "label": "Custom HTTP Headers for Introspection Request",
+     "description": "\n            Add custom headers for the introspection request by adding each header's name and value with a new line\n            between each header.\n            Ex:\n              <Header 1 Name>: <Value 1>\n            ",
+     "value": "REDACTED",
+     "type": "textarea"
+    },
+    {
+     "name": "optional_introspection_request_params",
+     "label": "Additional Introspection Request Parameters",
+     "description": "\n            Any additional parameters to append to the request body, separated by &. Example: 'param1=abc&param2=def'\n          ",
+     "value": null,
+     "type": "textarea"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "wait",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:47.876+00:00"
+  },
+  {
+   "id": "4930bedd-d425-411e-af5e-bdff4479cf79",
+   "created_at": "2026-12-25T15:28:49.786+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "label": "FHIR Endpoint",
+     "description": "URL of the FHIR endpoint used by SMART applications",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "label": null,
+     "description": null,
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_discovery_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:49.786+00:00"
+  },
+  {
+   "id": "83f771e8-6465-4c4f-a7b1-665bd8d91156",
+   "created_at": "2026-12-25T15:28:49.933+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "messages": [
+    {
+     "message": "https://showfhir.vistaplex.org/smart/token accepted TLS 1.3 connection.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/token correctly denied SSL 2.0 connection as required.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/token correctly denied SSL 3.0 connection as required.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/token correctly denied TLS 1.0 connection as required.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/token correctly denied TLS 1.1 connection as required.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/token accepted TLS 1.2 connection.",
+     "type": "info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_standalone_launch_stu2_2-standalone_token_tls",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:49.933+00:00"
+  },
+  {
+   "id": "8334e01f-f220-47e7-9fcf-7e5b87de2c52",
+   "created_at": "2026-12-25T15:28:50.086+00:00",
+   "inputs": [
+    {
+     "name": "standalone_code",
+     "value": "REDACTED",
+     "type": "text"
+    },
+    {
+     "name": "pkce_code_verifier",
+     "value": "5983b0b3-8e06-464c-93b4-699340d67bce-740b35fb-b8f2-4da5-81df-d8ef7eb22539",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [
+    {
+     "name": "standalone_smart_credentials",
+     "type": "text",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"access_token\": \"REDACTED\", \"refresh_token\": \"REDACTED\", \"issue_time\": \"2026-12-25T15:28:50+00:00\", \"expires_in\": 3600, \"name\": \"standalone_smart_auth_info\"}"
+    },
+    {
+     "name": "standalone_token_retrieval_time",
+     "type": "text",
+     "value": "REDACTED"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "type": "text",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"access_token\": \"REDACTED\", \"refresh_token\": \"REDACTED\", \"issue_time\": \"2026-12-25T15:28:50+00:00\", \"expires_in\": 3600, \"name\": \"standalone_smart_auth_info\"}"
+    }
+   ],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_standalone_launch_stu2_2-smart_token_exchange_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.086+00:00"
+  },
+  {
+   "id": "affeb3e4-2d36-4117-9634-30a8b4700a6d",
+   "created_at": "2026-12-25T15:28:50.127+00:00",
+   "inputs": [
+    {
+     "name": "standalone_smart_auth_info",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"access_token\": \"REDACTED\", \"refresh_token\": \"REDACTED\", \"issue_time\": \"2026-12-25T15:28:50+00:00\", \"expires_in\": 3600, \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"access_token\": \"REDACTED\", \"refresh_token\": \"REDACTED\", \"issue_time\": \"2026-12-25T15:28:50+00:00\", \"expires_in\": 3600, \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [
+    {
+     "name": "standalone_id_token",
+     "type": "text",
+     "value": "REDACTED"
+    },
+    {
+     "name": "standalone_refresh_token",
+     "type": "text",
+     "value": "REDACTED"
+    },
+    {
+     "name": "standalone_access_token",
+     "type": "text",
+     "value": "REDACTED"
+    },
+    {
+     "name": "standalone_expires_in",
+     "type": "text",
+     "value": "3600"
+    },
+    {
+     "name": "standalone_patient_id",
+     "type": "text",
+     "value": "101258"
+    },
+    {
+     "name": "standalone_encounter_id",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "name": "standalone_received_scopes",
+     "type": "text",
+     "value": "launch/patient openid fhirUser offline_access patient/*.rs"
+    },
+    {
+     "name": "standalone_intent",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "type": "text",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"access_token\": \"REDACTED\", \"refresh_token\": \"REDACTED\", \"issue_time\": \"2026-12-25T15:28:50+00:00\", \"expires_in\": 3600, \"name\": \"standalone_smart_auth_info\"}"
+    }
+   ],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_standalone_launch_stu2_2-smart_token_response_body_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.127+00:00"
+  },
+  {
+   "id": "abcc7c9b-0309-4163-a6da-4d45fb8f161f",
+   "created_at": "2026-12-25T15:28:50.133+00:00",
+   "inputs": [],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_standalone_launch_stu2_2-smart_token_response_headers",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.133+00:00"
+  },
+  {
+   "id": "693b26b9-1e3b-40eb-a796-21964e8428b3",
+   "created_at": "2026-12-25T15:28:50.139+00:00",
+   "inputs": [
+    {
+     "name": "standalone_smart_auth_info",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"access_token\": \"REDACTED\", \"refresh_token\": \"REDACTED\", \"issue_time\": \"2026-12-25T15:28:50+00:00\", \"expires_in\": 3600, \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "omit",
+   "result_message": "\nClient type is not public, Cross-Origin Resource Sharing (CORS) is not required to be supported for\nnon-public client types\n\n",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_standalone_launch_stu2_2-smart_cors_token_exchange",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.139+00:00"
+  },
+  {
+   "id": "c8349fda-09d7-4af6-b124-d5e863a3b1aa",
+   "created_at": "2026-12-25T15:28:50.151+00:00",
+   "inputs": [],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.151+00:00"
+  },
+  {
+   "id": "691354a6-e954-4240-9cc2-3aba3422efa3",
+   "created_at": "2026-12-25T15:28:50.144+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "label": "Standalone FHIR Endpoint",
+     "description": "URL of the FHIR endpoint used by standalone applications",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "label": "Standalone Launch Credentials",
+     "description": null,
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_standalone_launch_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.144+00:00"
+  },
+  {
+   "id": "7fc57196-0fb9-4f03-8afa-f5647a156b38",
+   "created_at": "2026-12-25T15:28:50.155+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "label": "FHIR Endpoint",
+     "description": "URL of the FHIR endpoint used by SMART applications",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "label": "Standalone Launch Credentials",
+     "description": null,
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.155+00:00"
+  },
+  {
+   "id": "8596fca6-9013-48e0-8b23-8d5c0291ff06",
+   "created_at": "2026-12-25T15:28:50.230+00:00",
+   "inputs": [
+    {
+     "name": "well_known_introspection_url",
+     "value": "https://showfhir.vistaplex.org/smart/introspect",
+     "type": "text"
+    },
+    {
+     "name": "custom_authorization_header",
+     "value": "REDACTED",
+     "type": "textarea"
+    },
+    {
+     "name": "optional_introspection_request_params",
+     "value": null,
+     "type": "textarea"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"access_token\": \"REDACTED\", \"refresh_token\": \"REDACTED\", \"issue_time\": \"2026-12-25T15:28:50+00:00\", \"expires_in\": 3600, \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [
+    {
+     "name": "active_token_introspection_response_body",
+     "type": "text",
+     "value": "REDACTED"
+    }
+   ],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_request_group-Test01",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.230+00:00"
+  },
+  {
+   "id": "7d41d1f0-f9aa-4611-a8b7-29d2c32d76af",
+   "created_at": "2026-12-25T15:28:50.324+00:00",
+   "inputs": [
+    {
+     "name": "well_known_introspection_url",
+     "value": "https://showfhir.vistaplex.org/smart/introspect",
+     "type": "text"
+    },
+    {
+     "name": "custom_authorization_header",
+     "value": "REDACTED",
+     "type": "textarea"
+    },
+    {
+     "name": "optional_introspection_request_params",
+     "value": null,
+     "type": "textarea"
+    }
+   ],
+   "optional": false,
+   "outputs": [
+    {
+     "name": "invalid_token_introspection_response_body",
+     "type": "text",
+     "value": "REDACTED"
+    }
+   ],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_request_group-Test02",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.324+00:00"
+  },
+  {
+   "id": "c84b7d44-3668-4d5c-9e13-f5ae7cde3fec",
+   "created_at": "2026-12-25T15:28:50.371+00:00",
+   "inputs": [
+    {
+     "name": "standalone_smart_auth_info",
+     "label": null,
+     "description": null,
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"access_token\": \"REDACTED\", \"refresh_token\": \"REDACTED\", \"issue_time\": \"2026-12-25T15:28:50+00:00\", \"expires_in\": 3600, \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    },
+    {
+     "name": "standalone_received_scopes",
+     "label": "Expected Introspection Response Value: scope",
+     "description": "A space-separated list of scopes from the original access token response body",
+     "value": "launch/patient openid fhirUser offline_access patient/*.rs",
+     "type": "text"
+    },
+    {
+     "name": "standalone_id_token",
+     "label": "Access Token Response: id_token",
+     "description": "The ID token from the original access token response body, IF it was present",
+     "value": "REDACTED",
+     "type": "textarea"
+    },
+    {
+     "name": "standalone_patient_id",
+     "label": "Expected Introspection Response for Patient Launch Context Parameter",
+     "description": "The value for patient launch context from the original access token response body, IF it was present",
+     "value": "101258",
+     "type": "text"
+    },
+    {
+     "name": "standalone_encounter_id",
+     "label": "Expected Introspection Response for Encounter Launch Context Parameter",
+     "description": "The value for encounter launch context from the original access token response body, IF it was present",
+     "value": null,
+     "type": "text"
+    },
+    {
+     "name": "active_token_introspection_response_body",
+     "label": "Active Token Introspection Response Body",
+     "description": "The JSON body of the token introspection response when provided an ACTIVE token",
+     "value": "REDACTED",
+     "type": "textarea"
+    },
+    {
+     "name": "invalid_token_introspection_response_body",
+     "label": "Invalid Token Introspection Response Body",
+     "description": "The JSON body of the token introspection response when provided an INVALID token",
+     "value": "REDACTED",
+     "type": "textarea"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_response_group",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.371+00:00"
+  },
+  {
+   "id": "942a35d0-4320-4452-9a47-f0458b349558",
+   "created_at": "2026-12-25T15:28:50.352+00:00",
+   "inputs": [
+    {
+     "name": "well_known_introspection_url",
+     "label": "Token Introspection Endpoint URL",
+     "description": "The complete URL of the token introspection endpoint.",
+     "value": "https://showfhir.vistaplex.org/smart/introspect",
+     "type": "text"
+    },
+    {
+     "name": "custom_authorization_header",
+     "label": "Custom HTTP Headers for Introspection Request",
+     "description": "\n            Add custom headers for the introspection request by adding each header's name and value with a new line\n            between each header.\n            Ex:\n              <Header 1 Name>: <Value 1>\n            ",
+     "value": "REDACTED",
+     "type": "textarea"
+    },
+    {
+     "name": "optional_introspection_request_params",
+     "label": "Additional Introspection Request Parameters",
+     "description": "\n            Any additional parameters to append to the request body, separated by &. Example: 'param1=abc&param2=def'\n          ",
+     "value": null,
+     "type": "textarea"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "label": null,
+     "description": null,
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"access_token\": \"REDACTED\", \"refresh_token\": \"REDACTED\", \"issue_time\": \"2026-12-25T15:28:50+00:00\", \"expires_in\": 3600, \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_request_group",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.352+00:00"
+  },
+  {
+   "id": "c80b90c9-afaa-49af-8cfa-9f2490297f06",
+   "created_at": "2026-12-25T15:28:50.363+00:00",
+   "inputs": [
+    {
+     "name": "standalone_smart_auth_info",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"access_token\": \"REDACTED\", \"refresh_token\": \"REDACTED\", \"issue_time\": \"2026-12-25T15:28:50+00:00\", \"expires_in\": 3600, \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    },
+    {
+     "name": "standalone_received_scopes",
+     "value": "launch/patient openid fhirUser offline_access patient/*.rs",
+     "type": "text"
+    },
+    {
+     "name": "standalone_id_token",
+     "value": "REDACTED",
+     "type": "textarea"
+    },
+    {
+     "name": "standalone_patient_id",
+     "value": "101258",
+     "type": "text"
+    },
+    {
+     "name": "standalone_encounter_id",
+     "value": null,
+     "type": "text"
+    },
+    {
+     "name": "active_token_introspection_response_body",
+     "value": "REDACTED",
+     "type": "textarea"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_response_group-Test01",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.363+00:00"
+  },
+  {
+   "id": "066c3e45-8da3-438a-88ae-f5d3e68c6594",
+   "created_at": "2026-12-25T15:28:50.367+00:00",
+   "inputs": [
+    {
+     "name": "invalid_token_introspection_response_body",
+     "value": "REDACTED",
+     "type": "textarea"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_response_group-Test02",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.367+00:00"
+  },
+  {
+   "id": "2fbb1969-07a3-4a45-baa7-1c87ec7d7d83",
+   "created_at": "2026-12-25T15:28:50.379+00:00",
+   "inputs": [],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.379+00:00"
+  },
+  {
+   "id": "1da1e034-7708-487a-8d4b-e94e7dde3fe9",
+   "created_at": "2026-12-25T15:28:50.385+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "label": "FHIR Endpoint",
+     "description": "URL of the FHIR endpoint used by SMART applications",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "label": "Standalone Launch Credentials",
+     "description": null,
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    },
+    {
+     "name": "custom_authorization_header",
+     "label": "Custom HTTP Headers for Introspection Request",
+     "description": "\n            Add custom headers for the introspection request by adding each header's name and value with a new line\n            between each header.\n            Ex:\n              <Header 1 Name>: <Value 1>\n            ",
+     "value": "REDACTED",
+     "type": "textarea"
+    },
+    {
+     "name": "optional_introspection_request_params",
+     "label": "Additional Introspection Request Parameters",
+     "description": "\n            Any additional parameters to append to the request body, separated by &. Example: 'param1=abc&param2=def'\n          ",
+     "value": null,
+     "type": "textarea"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:50.385+00:00"
+  },
+  {
+   "id": "6f53cd48-e02d-44df-b8ac-95a9b2fa5b34",
+   "created_at": "2026-12-25T15:28:47.864+00:00",
+   "inputs": [],
+   "optional": false,
+   "outputs": [],
+   "result": "wait",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:47.864+00:00"
+  },
+  {
+   "id": "91ab543c-aaa1-457f-b77a-2b1c132ff641",
+   "created_at": "2026-12-25T15:28:49.799+00:00",
+   "inputs": [],
+   "optional": false,
+   "outputs": [
+    {
+     "name": "standalone_code",
+     "type": "text",
+     "value": "REDACTED"
+    }
+   ],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_standalone_launch_stu2_2-smart_code_received",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:49.799+00:00"
+  },
+  {
+   "id": "599b6cb6-fc0a-440b-bd87-73ee9a02dc0e",
+   "created_at": "2026-12-25T15:28:47.464+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [
+    {
+     "name": "well_known_introspection_url",
+     "type": "text",
+     "value": "https://showfhir.vistaplex.org/smart/introspect"
+    },
+    {
+     "name": "well_known_configuration",
+     "type": "text",
+     "value": "{\"authorization_endpoint\": \"https://showfhir.vistaplex.org/smart/authorize\", \"token_endpoint\": \"https://showfhir.vistaplex.org/smart/token\", \"issuer\": \"https://showfhir.vistaplex.org/smart\", \"jwks_uri\": \"https://showfhir.vistaplex.org/smart/.well-known/jwks.json\", \"introspection_endpoint\": \"https://showfhir.vistaplex.org/smart/introspect\", \"revocation_endpoint\": \"https://showfhir.vistaplex.org/smart/revoke\", \"grant_types_supported\": [\"authorization_code\", \"refresh_token\", \"client_credentials\"], \"response_types_supported\": [\"code\"], \"code_challenge_methods_supported\": [\"S256\"], \"scopes_supported\": [\"openid\", \"fhirUser\", \"launch\", \"launch/patient\", \"offline_access\", \"patient/*.rs\", \"user/*.rs\", \"system/*.rs\"], \"capabilities\": [\"launch-standalone\", \"launch-ehr\", \"client-confidential-symmetric\", \"client-public\", \"sso-openid-connect\", \"context-standalone-patient\", \"context-ehr-patient\", \"permission-patient\", \"permission-offline\", \"permission-user\", \"client-confidential-asymmetric\", \"permission-system\", \"authorize-post\", \"permission-v1\", \"permission-v2\"], \"token_endpoint_auth_methods_supported\": [\"client_secret_basic\", \"private_key_jwt\"], \"token_endpoint_auth_signing_alg_values_supported\": [\"RS384\", \"ES384\"]}"
+    },
+    {
+     "name": "smart_authorization_url",
+     "type": "text",
+     "value": "https://showfhir.vistaplex.org/smart/authorize"
+    },
+    {
+     "name": "well_known_management_url",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "name": "well_known_registration_url",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "name": "well_known_revocation_url",
+     "type": "text",
+     "value": "https://showfhir.vistaplex.org/smart/revoke"
+    },
+    {
+     "name": "smart_token_url",
+     "type": "text",
+     "value": "https://showfhir.vistaplex.org/smart/token"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "type": "text",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}"
+    }
+   ],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_discovery_stu2_2-well_known_endpoint",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:47.464+00:00"
+  },
+  {
+   "id": "2c514e32-fbcc-4ce4-a899-08ff92010eff",
+   "created_at": "2026-12-25T15:28:47.495+00:00",
+   "inputs": [
+    {
+     "name": "well_known_configuration",
+     "value": "{\"authorization_endpoint\": \"https://showfhir.vistaplex.org/smart/authorize\", \"token_endpoint\": \"https://showfhir.vistaplex.org/smart/token\", \"issuer\": \"https://showfhir.vistaplex.org/smart\", \"jwks_uri\": \"https://showfhir.vistaplex.org/smart/.well-known/jwks.json\", \"introspection_endpoint\": \"https://showfhir.vistaplex.org/smart/introspect\", \"revocation_endpoint\": \"https://showfhir.vistaplex.org/smart/revoke\", \"grant_types_supported\": [\"authorization_code\", \"refresh_token\", \"client_credentials\"], \"response_types_supported\": [\"code\"], \"code_challenge_methods_supported\": [\"S256\"], \"scopes_supported\": [\"openid\", \"fhirUser\", \"launch\", \"launch/patient\", \"offline_access\", \"patient/*.rs\", \"user/*.rs\", \"system/*.rs\"], \"capabilities\": [\"launch-standalone\", \"launch-ehr\", \"client-confidential-symmetric\", \"client-public\", \"sso-openid-connect\", \"context-standalone-patient\", \"context-ehr-patient\", \"permission-patient\", \"permission-offline\", \"permission-user\", \"client-confidential-asymmetric\", \"permission-system\", \"authorize-post\", \"permission-v1\", \"permission-v2\"], \"token_endpoint_auth_methods_supported\": [\"client_secret_basic\", \"private_key_jwt\"], \"token_endpoint_auth_signing_alg_values_supported\": [\"RS384\", \"ES384\"]}",
+     "type": "text"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_discovery_stu2_2-well_known_capabilities_stu2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:47.495+00:00"
+  },
+  {
+   "id": "ca6eea61-0a1f-4933-aab7-b5b61aa190b1",
+   "created_at": "2026-12-25T15:28:47.559+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    }
+   ],
+   "optional": true,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_discovery_stu2_2-smart_cors_well_known_endpoint",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:47.559+00:00"
+  },
+  {
+   "id": "2835be66-48c6-4652-92e0-dd0198300f16",
+   "created_at": "2026-12-25T15:28:47.653+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    }
+   ],
+   "optional": true,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_discovery_stu2_2-smart_cors_metadata_request",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:47.653+00:00"
+  },
+  {
+   "id": "78eac1f9-2ac1-4386-b1b5-011a230e343b",
+   "created_at": "2026-12-25T15:28:47.679+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "label": "FHIR Endpoint",
+     "description": "URL of the FHIR endpoint used by SMART applications",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "label": null,
+     "description": null,
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_discovery_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:47.679+00:00"
+  },
+  {
+   "id": "70db6f94-d70b-4a64-9899-721735816e9c",
+   "created_at": "2026-12-25T15:28:47.821+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "messages": [
+    {
+     "message": "https://showfhir.vistaplex.org/smart/authorize correctly denied SSL 2.0 connection as required.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/authorize correctly denied SSL 3.0 connection as required.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/authorize correctly denied TLS 1.0 connection as required.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/authorize correctly denied TLS 1.1 connection as required.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/authorize accepted TLS 1.2 connection.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/authorize accepted TLS 1.3 connection.",
+     "type": "info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_standalone_launch_stu2_2-standalone_auth_tls",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:47.821+00:00"
+  },
+  {
+   "id": "fae9c3ce-8348-46a2-a8d6-fac19d16cc99",
+   "created_at": "2026-12-25T15:28:47.857+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "label": "Standalone FHIR Endpoint",
+     "description": "URL of the FHIR endpoint used by standalone applications",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "label": "Standalone Launch Credentials",
+     "description": null,
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "wait",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2-smart_standalone_launch_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:47.857+00:00"
+  },
+  {
+   "id": "6b547a3c-90ab-4163-88a2-1a3bc73ca5cf",
+   "created_at": "2026-12-25T15:28:47.869+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "label": "FHIR Endpoint",
+     "description": "URL of the FHIR endpoint used by SMART applications",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "standalone_smart_auth_info",
+     "label": "Standalone Launch Credentials",
+     "description": null,
+     "value": "{\"auth_type\": \"symmetric\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"launch/patient openid fhirUser offline_access patient/*.rs\", \"client_id\": \"inferno-show\", \"client_secret\": \"REDACTED\", \"pkce_support\": \"enabled\", \"pkce_code_challenge_method\": \"S256\", \"auth_request_method\": \"GET\", \"name\": \"standalone_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "wait",
+   "test_group_id": "smart_stu2_2-smart_token_introspection_stu2_2-smart_token_introspection_access_token_group_stu2_2",
+   "test_run_id": "1f26e7f5-6d4f-4e40-8e01-667f2d70cece",
+   "test_session_id": "2WVyk5hOFFc",
+   "updated_at": "2026-12-25T15:28:47.869+00:00"
+  }
+ ]
+}

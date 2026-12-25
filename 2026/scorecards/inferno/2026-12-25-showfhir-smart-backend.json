@@ -1,0 +1,393 @@
+{
+ "session_id": "5w2WhtNMfYl",
+ "session_url": "https://inferno.healthit.gov/suites/smart_stu2_2/5w2WhtNMfYl",
+ "suite": "smart_stu2_2",
+ "group": "smart_stu2_2-smart_backend_services",
+ "state": "done",
+ "smart_base": "https://showfhir.vistaplex.org/smart",
+ "dfn": "101258",
+ "results": [
+  {
+   "id": "d98c4d79-b38b-45a6-87b0-00d1c97fd7d6",
+   "created_at": "2026-12-25T15:28:33.933+00:00",
+   "inputs": [],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_backend_services",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.933+00:00"
+  },
+  {
+   "id": "7c77cb89-3c3a-4986-903b-8b95a23cab4a",
+   "created_at": "2026-12-25T15:28:33.111+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "backend_services_smart_auth_info",
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"name\": \"backend_services_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [
+    {
+     "name": "well_known_introspection_url",
+     "type": "text",
+     "value": "https://showfhir.vistaplex.org/smart/introspect"
+    },
+    {
+     "name": "well_known_configuration",
+     "type": "text",
+     "value": "{\"authorization_endpoint\": \"https://showfhir.vistaplex.org/smart/authorize\", \"token_endpoint\": \"https://showfhir.vistaplex.org/smart/token\", \"issuer\": \"https://showfhir.vistaplex.org/smart\", \"jwks_uri\": \"https://showfhir.vistaplex.org/smart/.well-known/jwks.json\", \"introspection_endpoint\": \"https://showfhir.vistaplex.org/smart/introspect\", \"revocation_endpoint\": \"https://showfhir.vistaplex.org/smart/revoke\", \"grant_types_supported\": [\"authorization_code\", \"refresh_token\", \"client_credentials\"], \"response_types_supported\": [\"code\"], \"code_challenge_methods_supported\": [\"S256\"], \"scopes_supported\": [\"openid\", \"fhirUser\", \"launch\", \"launch/patient\", \"offline_access\", \"patient/*.rs\", \"user/*.rs\", \"system/*.rs\"], \"capabilities\": [\"launch-standalone\", \"launch-ehr\", \"client-confidential-symmetric\", \"client-public\", \"sso-openid-connect\", \"context-standalone-patient\", \"context-ehr-patient\", \"permission-patient\", \"permission-offline\", \"permission-user\", \"client-confidential-asymmetric\", \"permission-system\", \"authorize-post\", \"permission-v1\", \"permission-v2\"], \"token_endpoint_auth_methods_supported\": [\"client_secret_basic\", \"private_key_jwt\"], \"token_endpoint_auth_signing_alg_values_supported\": [\"RS384\", \"ES384\"]}"
+    },
+    {
+     "name": "smart_authorization_url",
+     "type": "text",
+     "value": "https://showfhir.vistaplex.org/smart/authorize"
+    },
+    {
+     "name": "well_known_management_url",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "name": "well_known_registration_url",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "name": "well_known_revocation_url",
+     "type": "text",
+     "value": "https://showfhir.vistaplex.org/smart/revoke"
+    },
+    {
+     "name": "smart_token_url",
+     "type": "text",
+     "value": "https://showfhir.vistaplex.org/smart/token"
+    },
+    {
+     "name": "backend_services_smart_auth_info",
+     "type": "text",
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"name\": \"backend_services_smart_auth_info\"}"
+    }
+   ],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_backend_services-smart_discovery_stu2_2-well_known_endpoint",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.111+00:00"
+  },
+  {
+   "id": "624d8838-e387-469f-a4a5-feb400a522cd",
+   "created_at": "2026-12-25T15:28:33.163+00:00",
+   "inputs": [
+    {
+     "name": "well_known_configuration",
+     "value": "{\"authorization_endpoint\": \"https://showfhir.vistaplex.org/smart/authorize\", \"token_endpoint\": \"https://showfhir.vistaplex.org/smart/token\", \"issuer\": \"https://showfhir.vistaplex.org/smart\", \"jwks_uri\": \"https://showfhir.vistaplex.org/smart/.well-known/jwks.json\", \"introspection_endpoint\": \"https://showfhir.vistaplex.org/smart/introspect\", \"revocation_endpoint\": \"https://showfhir.vistaplex.org/smart/revoke\", \"grant_types_supported\": [\"authorization_code\", \"refresh_token\", \"client_credentials\"], \"response_types_supported\": [\"code\"], \"code_challenge_methods_supported\": [\"S256\"], \"scopes_supported\": [\"openid\", \"fhirUser\", \"launch\", \"launch/patient\", \"offline_access\", \"patient/*.rs\", \"user/*.rs\", \"system/*.rs\"], \"capabilities\": [\"launch-standalone\", \"launch-ehr\", \"client-confidential-symmetric\", \"client-public\", \"sso-openid-connect\", \"context-standalone-patient\", \"context-ehr-patient\", \"permission-patient\", \"permission-offline\", \"permission-user\", \"client-confidential-asymmetric\", \"permission-system\", \"authorize-post\", \"permission-v1\", \"permission-v2\"], \"token_endpoint_auth_methods_supported\": [\"client_secret_basic\", \"private_key_jwt\"], \"token_endpoint_auth_signing_alg_values_supported\": [\"RS384\", \"ES384\"]}",
+     "type": "text"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_backend_services-smart_discovery_stu2_2-well_known_capabilities_stu2",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.163+00:00"
+  },
+  {
+   "id": "ebc29602-1d4d-428e-a654-968f83ce2cdf",
+   "created_at": "2026-12-25T15:28:33.235+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    }
+   ],
+   "optional": true,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_backend_services-smart_discovery_stu2_2-smart_cors_well_known_endpoint",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.235+00:00"
+  },
+  {
+   "id": "7af8a415-e812-4d91-8298-8603ef18a039",
+   "created_at": "2026-12-25T15:28:33.335+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    }
+   ],
+   "optional": true,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_backend_services-smart_discovery_stu2_2-smart_cors_metadata_request",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.335+00:00"
+  },
+  {
+   "id": "95a6ba92-adc9-4a62-bd22-3c71c1056f26",
+   "created_at": "2026-12-25T15:28:33.489+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "backend_services_smart_auth_info",
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"name\": \"backend_services_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "messages": [
+    {
+     "message": "https://showfhir.vistaplex.org/smart/token correctly denied SSL 2.0 connection as required.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/token correctly denied SSL 3.0 connection as required.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/token correctly denied TLS 1.0 connection as required.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/token correctly denied TLS 1.1 connection as required.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/token accepted TLS 1.2 connection.",
+     "type": "info"
+    },
+    {
+     "message": "https://showfhir.vistaplex.org/smart/token accepted TLS 1.3 connection.",
+     "type": "info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_backend_services-backend_services_authorization-smart_backend_services_token_tls_version",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.489+00:00"
+  },
+  {
+   "id": "4818cb42-83ae-4390-a121-587ef9807e5c",
+   "created_at": "2026-12-25T15:28:33.564+00:00",
+   "inputs": [
+    {
+     "name": "backend_services_smart_auth_info",
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"name\": \"backend_services_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_backend_services-backend_services_authorization-smart_backend_services_invalid_grant_type",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.564+00:00"
+  },
+  {
+   "id": "fe94f761-8487-41e3-9667-84e2e491cfca",
+   "created_at": "2026-12-25T15:28:33.646+00:00",
+   "inputs": [
+    {
+     "name": "backend_services_smart_auth_info",
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"name\": \"backend_services_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_backend_services-backend_services_authorization-smart_backend_services_invalid_client_assertion",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.646+00:00"
+  },
+  {
+   "id": "d6baf5eb-6d87-443a-ac97-124691c07db7",
+   "created_at": "2026-12-25T15:28:33.729+00:00",
+   "inputs": [
+    {
+     "name": "backend_services_smart_auth_info",
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"name\": \"backend_services_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_backend_services-backend_services_authorization-smart_backend_services_invalid_jwt",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.729+00:00"
+  },
+  {
+   "id": "44a31a7b-4a1e-4173-b38b-66626467f264",
+   "created_at": "2026-12-25T15:28:33.354+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "label": "FHIR Endpoint",
+     "description": "URL of the FHIR endpoint used by SMART applications",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "backend_services_smart_auth_info",
+     "label": null,
+     "description": null,
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"name\": \"backend_services_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_backend_services-smart_discovery_stu2_2",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.354+00:00"
+  },
+  {
+   "id": "ce578eb0-6e85-45fb-9aa3-8cdbd76dcbec",
+   "created_at": "2026-12-25T15:28:33.894+00:00",
+   "inputs": [
+    {
+     "name": "backend_services_smart_auth_info",
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"name\": \"backend_services_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [
+    {
+     "name": "authentication_response",
+     "type": "text",
+     "value": "REDACTED"
+    },
+    {
+     "name": "backend_services_smart_auth_info",
+     "type": "text",
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"issue_time\": \"2026-12-25T15:28:33+00:00\", \"name\": \"backend_services_smart_auth_info\"}"
+    }
+   ],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_backend_services-backend_services_authorization-smart_backend_services_auth_request_success",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.894+00:00"
+  },
+  {
+   "id": "f35265cc-f258-486f-bc0e-9677f68d4fcb",
+   "created_at": "2026-12-25T15:28:33.923+00:00",
+   "inputs": [
+    {
+     "name": "authentication_response",
+     "value": "REDACTED",
+     "type": "text"
+    },
+    {
+     "name": "backend_services_smart_auth_info",
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"issue_time\": \"2026-12-25T15:28:33+00:00\", \"name\": \"backend_services_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [
+    {
+     "name": "bearer_token",
+     "type": "text",
+     "value": "REDACTED"
+    },
+    {
+     "name": "backend_services_smart_auth_info",
+     "type": "text",
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"access_token\": \"REDACTED\", \"issue_time\": \"2026-12-25T15:28:33+00:00\", \"expires_in\": 300, \"name\": \"backend_services_smart_auth_info\"}"
+    },
+    {
+     "name": "backend_services_received_scopes",
+     "type": "text",
+     "value": "system/*.rs"
+    }
+   ],
+   "result": "pass",
+   "test_id": "smart_stu2_2-smart_backend_services-backend_services_authorization-smart_backend_services_auth_response_body",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.923+00:00"
+  },
+  {
+   "id": "41612cd4-8bd9-4fe9-a9f0-0db8c4c0b96d",
+   "created_at": "2026-12-25T15:28:33.926+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "label": null,
+     "description": null,
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "backend_services_smart_auth_info",
+     "label": "Backend Services Credentials",
+     "description": null,
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"auth_url\": \"https://showfhir.vistaplex.org/smart/authorize\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"name\": \"backend_services_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_backend_services-backend_services_authorization",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.926+00:00"
+  },
+  {
+   "id": "6217d1aa-b365-47a1-b92c-ea1903c47d3d",
+   "created_at": "2026-12-25T15:28:33.938+00:00",
+   "inputs": [
+    {
+     "name": "url",
+     "label": "FHIR Endpoint",
+     "description": "URL of the FHIR endpoint used by SMART applications",
+     "value": "https://showfhir.vistaplex.org/smart/fhir",
+     "type": "text"
+    },
+    {
+     "name": "backend_services_smart_auth_info",
+     "label": "Backend Services Credentials",
+     "description": null,
+     "value": "{\"auth_type\": \"backend_services\", \"use_discovery\": \"true\", \"token_url\": \"https://showfhir.vistaplex.org/smart/token\", \"requested_scopes\": \"system/*.rs\", \"client_id\": \"inferno-backend\", \"encryption_algorithm\": \"RS384\", \"name\": \"backend_services_smart_auth_info\"}",
+     "type": "auth_info"
+    }
+   ],
+   "optional": false,
+   "outputs": [],
+   "result": "pass",
+   "test_group_id": "smart_stu2_2-smart_backend_services",
+   "test_run_id": "c83de407-b1cd-4f0d-99de-ac8b6a71fbff",
+   "test_session_id": "5w2WhtNMfYl",
+   "updated_at": "2026-12-25T15:28:33.938+00:00"
+  }
+ ]
+}
