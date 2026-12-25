@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Run the hosted Inferno SMART App Launch groups against Show, unattended.
+"""Run the hosted Inferno SMART App Launch groups against Show or iris2, unattended.
 
-Show has no login. Its authorize page asks for a synthetic patient DFN, so
+The servers have no login. The authorize page asks for a synthetic patient DFN, so
 this script fills that form where Inferno waits for a browser. It changes no
 code on the server; each run leaves short-lived codes and tokens.
 
   ./scripts/inferno-smart-run.py                       # all six groups
   ./scripts/inferno-smart-run.py --only backend,ehr
   ./scripts/inferno-smart-run.py --out-dir /tmp/smart  # save redacted results
+  SMART_CLIENT_SECRET=... ./scripts/inferno-smart-run.py --dfn 224 \\
+      --smart-base https://iris2.vistaplex.org/smart
 
-The client secret comes from SMART_CLIENT_SECRET, or else from the published
-2026-12-02 introspection scorecard. Saved results are redacted.
+The client secret comes from SMART_CLIENT_SECRET. Show's is published, so for
+Show it defaults to the one in the 2026-12-02 introspection scorecard. Saved results are redacted.
 Exit 1 on any fail, error, skip, or unfinished group.
 """
 from __future__ import annotations
@@ -19,6 +21,7 @@ import urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CARD = ROOT / '2026/scorecards/inferno/2026-12-02-showfhir-smart-introspection.json'
+SHOW = 'https://showfhir.vistaplex.org/smart'
 INFERNO = 'https://inferno.healthit.gov/suites'
 API = INFERNO + '/api'
 LAUNCH = 'openid fhirUser offline_access patient/*.rs'
@@ -44,9 +47,11 @@ def api(method: str, path: str, body: dict | None = None):
         raise RuntimeError(f'{method} {path}: HTTP {exc.code}') from exc
 
 
-def client_secret() -> str:
+def client_secret(base: str = SHOW) -> str:
     if os.environ.get('SMART_CLIENT_SECRET'):
         return os.environ['SMART_CLIENT_SECRET']
+    if base != SHOW:
+        raise SystemExit(f'Set SMART_CLIENT_SECRET for {base}')
     for row in json.loads(CARD.read_text())['results']:
         items = row.get('inputs') or []
         for item in json.loads(items) if isinstance(items, str) else items:
@@ -145,8 +150,9 @@ def run(name: str, args, secret: str) -> dict:
     ok = state == 'done' and not bad and counts['pass'] > 0
     if args.out_dir:
         path = pathlib.Path(args.out_dir)
+        host = urllib.parse.urlparse(base).hostname.split('.')[0]
         path.mkdir(parents=True, exist_ok=True)
-        (path / f'{time.strftime("%Y-%m-%d", time.gmtime())}-showfhir-smart-{name}.json').write_text(json.dumps(
+        (path / f'{time.strftime("%Y-%m-%d", time.gmtime())}-{host}-smart-{name}.json').write_text(json.dumps(
             {'session_id': session, 'session_url': link, 'suite': suite, 'group': group_id, 'state': state,
              'smart_base': base, 'dfn': args.dfn, 'results': redact(results)}, indent=1).replace(secret, 'REDACTED') + '\n')
     return {'name': name, 'ok': ok, 'state': state, 'counts': dict(counts), 'bad': bad, 'note': '', 'url': link}
@@ -154,7 +160,7 @@ def run(name: str, args, secret: str) -> dict:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('--smart-base', default='https://showfhir.vistaplex.org/smart')
+    p.add_argument('--smart-base', default=SHOW)
     p.add_argument('--dfn', default='101258', help='synthetic patient to choose')
     p.add_argument('--only', default=','.join(GROUPS), help='comma-separated: ' + ', '.join(GROUPS))
     p.add_argument('--out-dir', help='write one redacted JSON file per group here')
@@ -164,7 +170,7 @@ def main() -> int:
     unknown = [n for n in names if n not in GROUPS]
     if unknown:
         p.error(f'unknown group: {unknown}')
-    secret = client_secret()
+    secret = client_secret(args.smart_base)
     # Inferno matches an EHR launch by issuer within a suite, so one suite runs one group at a time.
     lanes = [[n for n in names if GROUPS[n][0] == s] for s in ('smart_stu2_2', 'smart')]
 
