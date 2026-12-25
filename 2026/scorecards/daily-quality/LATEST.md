@@ -1,9 +1,9 @@
-# Daily quality rotate — 2026-12-24 — `rpmsfhir`
+# Daily quality rotate — 2026-12-25 — `wvehr`
 
 **Verdict:** **PASS**  
-**Base:** `https://rpmsfhir.vistaplex.org`  
-**Stamp (UTC):** `20261224T061810Z`  
-**POPIDX:** populationIndexed=1169, popidxDistinctCodes=1205  
+**Base:** `https://fhir.vistaplex.org`  
+**Stamp (UTC):** `20261225T061821Z`  
+**POPIDX:** populationIndexed=30, popidxDistinctCodes=592  
 **CQL reeval:** skipped  
 
 ## Checks
@@ -11,40 +11,40 @@
 | Status | Key | Detail |
 |--------|-----|--------|
 | PASS | `fhir-metadata` | HTTP 200 |
-| PASS | `popidx` | populationIndexed=1169 popidxDistinctCodes=1205 |
+| PASS | `popidx` | populationIndexed=30 popidxDistinctCodes=592 |
 | PASS | `c0x-presets` | 6 active measure presets present |
-| PASS | `ipp-CMS165v14` | ippCount=100 |
-| PASS | `ipp-CMS122v14` | ippCount=24 |
-| PASS | `ipp-CMS130v14` | ippCount=177 |
-| PASS | `ipp-CMS125v14` | ippCount=91 |
-| PASS | `ipp-CMS138v14` | ippCount=200 |
-| PASS | `ipp-CMS2v15` | ippCount=200 |
-| PASS | `sum-CMS165v14` | 36/36/22/5 |
-| PASS | `sum-CMS122v14` | 42/42/10/0 |
-| PASS | `sum-CMS130v14` | 7/7/7/0 |
-| PASS | `sum-CMS125v14` | 3/3/3/0 |
-| PASS | `sum-CMS138v14` | 16/16/13/0 |
-| PASS | `sum-CMS2v15` | 12/12/10/0 |
-| PASS | `reeval-skipped` | QUALITY_REEVAL not requested for rpmsfhir |
-| PASS | `json-1168` | strict Bundle parse OK |
-| PASS | `json-1156` | strict Bundle parse OK |
-| PASS | `json-1155` | strict Bundle parse OK |
+| PASS | `ipp-CMS165v14` | ippCount=10 |
+| PASS | `ipp-CMS122v14` | ippCount=1 |
+| PASS | `ipp-CMS130v14` | ippCount=15 |
+| PASS | `ipp-CMS125v14` | ippCount=9 |
+| PASS | `ipp-CMS138v14` | ippCount=22 |
+| PASS | `ipp-CMS2v15` | ippCount=22 |
+| PASS | `sum-CMS165v14` | 5/5/5/0 |
+| PASS | `sum-CMS122v14` | 3/3/1/0 |
+| PASS | `sum-CMS130v14` | 9/9/2/0 |
+| PASS | `sum-CMS125v14` | 6/6/3/0 |
+| PASS | `sum-CMS138v14` | 12/12/9/0 |
+| PASS | `sum-CMS2v15` | 13/13/12/0 |
+| PASS | `reeval-skipped` | QUALITY_REEVAL not requested for wvehr |
+| PASS | `json-13` | strict Bundle parse OK |
+| PASS | `json-12` | strict Bundle parse OK |
+| PASS | `json-11` | strict Bundle parse OK |
 
 ## Measure table
 
 | Measure | SPARQL ippCount | SUM IPP/DENOM/NUMER/DENEX |
 |---------|-----------------|---------------------------|
-| CMS165v14 | ippCount=100 | — |
-| CMS122v14 | ippCount=24 | — |
-| CMS130v14 | ippCount=177 | — |
-| CMS125v14 | ippCount=91 | — |
-| CMS138v14 | ippCount=200 | — |
-| CMS2v15 | ippCount=200 | — |
+| CMS165v14 | ippCount=10 | — |
+| CMS122v14 | ippCount=1 | — |
+| CMS130v14 | ippCount=15 | — |
+| CMS125v14 | ippCount=9 | — |
+| CMS138v14 | ippCount=22 | — |
+| CMS2v15 | ippCount=22 | — |
 
 ## Reproduce
 
 ```bash
-cd HL7-FHIR-quality-testing && ./scripts/daily-quality-rotate.sh rpmsfhir
+cd HL7-FHIR-quality-testing && ./scripts/daily-quality-rotate.sh wvehr
 ```
 
-JSON twin: `2026-12-24-rpmsfhir.json`
+JSON twin: `2026-12-25-wvehr.json`
