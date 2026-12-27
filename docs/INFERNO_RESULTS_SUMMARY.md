@@ -3,25 +3,29 @@
 Status: December 26, 2026 (Eastern time). One page for what we tested, on which server, the
 score, and where to see it. All patients are synthetic.
 
-| Test suite | Server | Pass | Fail | Error | Skip | Results |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| US Quality Core v0.5.0 | showfhir | 441 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/us_quality_core_v050/aHFteXJQR5x) |
-| US Quality Core v0.5.0 | iris2 | 441 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/us_quality_core_v050/gjwrinzPS9T) |
-| US Core 6.1.0 FHIR API | showfhir | 453 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/us_core_v610/6guTel748Ok) |
-| SMART App Launch STU2.2, server | showfhir | 77 | 0 | 0 | 0 | [four pages, below](#3-smart-app-launch-server) |
-| SMART App Launch STU2.2, server | iris2 | 77 | 0 | 0 | 0 | [below](#3-smart-app-launch-server) |
-| SMART App Launch STU1, server | showfhir | 50 | 0 | 0 | 0 | [two pages, below](#3-smart-app-launch-server) |
-| SMART App Launch STU1, server | iris2 | 50 | 0 | 0 | 0 | [below](#3-smart-app-launch-server) |
-| SMART App Launch STU2.2, client | reHMP (the app under test) | 5 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/smart_client_stu2_2/kckjVMueXCW), [note below](#4-smart-app-launch-client-rehmp) |
+| Test suite | Server | Run date (UTC) | Pass | Fail | Error | Skip | Results |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| US Quality Core v0.5.0 | showfhir | 2026-12-24 | 441 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/us_quality_core_v050/aHFteXJQR5x) |
+| US Quality Core v0.5.0 | iris2 | 2026-12-25 | 441 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/us_quality_core_v050/gjwrinzPS9T) |
+| US Core 6.1.0 FHIR API | showfhir | 2026-12-25 | 453 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/us_core_v610/6guTel748Ok) |
+| SMART App Launch STU2.2, server | showfhir | 2026-12-25 | 77 | 0 | 0 | 0 | [four pages, below](#3-smart-app-launch-server) |
+| SMART App Launch STU2.2, server | iris2 | 2026-12-27 | 77 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/smart_stu2_2/hByEuwoSIO0) |
+| SMART App Launch STU1, server | showfhir | 2026-12-25 | 50 | 0 | 0 | 0 | [two pages, below](#3-smart-app-launch-server) |
+| SMART App Launch STU1, server | iris2 | 2026-12-25 | 50 | 0 | 0 | 0 | [below](#3-smart-app-launch-server) |
+| SMART App Launch STU2.2, client | reHMP (the app under test) | 2026-12-27 | 5 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/smart_client_stu2_2/kckjVMueXCW), [note below](#4-smart-app-launch-client-rehmp) |
+
+**Run dates** are the UTC dates Inferno recorded for each run, so an evening run
+in the US shows the next day. Where the results have expired, the date comes
+from our saved scorecard.
 
 **How to read the scores.** Counts are individual tests. Older reports and the
 nightly mail also count each group of tests as a row, so the same runs appear
 there as 501 (US Quality Core) and 505 (US Core). The full-score runs in this
 table are complete runs of the named groups.
 
-**Checked:** on December 26 the counts for every hosted run listed with a pass
-count here were read back from Inferno and matched our saved results, except
-the devfhir runs, as noted.
+**Checked:** on December 27 (UTC) the counts and dates for every hosted run
+listed with a pass count here were read back from Inferno and matched our saved
+results, except the devfhir runs, as noted.
 
 **Links age.** Inferno no longer returns results for our runs from
 mid-October and earlier. The page opens but is empty. Runs from October 26
@@ -99,33 +103,35 @@ US_CORE_EVIDENCE_DIR=/tmp/inferno ./scripts/nightly-us-core-show.sh
 
 ## 3. SMART App Launch, server
 
-Inferno plays the app and tests our authorization server. Run December 25,
-2026. "Omit" is the token-endpoint cross-origin check, which Inferno does not
-require for an app that has a client secret.
+Inferno plays the app and tests our authorization server. "Omit" is the
+token-endpoint cross-origin check, which Inferno does not require for an app
+that has a client secret.
 
 ### showfhir
 
-| Suite | Group | Pass | Fail | Error | Skip | Omit | Inferno page |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| STU2.2 | Standalone launch | 25 | 0 | 0 | 0 | 1 | [bdYHsaat3M5](https://inferno.healthit.gov/suites/smart_stu2_2/bdYHsaat3M5) |
-| STU2.2 | EHR launch | 27 | 0 | 0 | 0 | 1 | [5vUFS4BfYw7](https://inferno.healthit.gov/suites/smart_stu2_2/5vUFS4BfYw7) |
-| STU2.2 | Token introspection | 15 | 0 | 0 | 0 | 1 | [2WVyk5hOFFc](https://inferno.healthit.gov/suites/smart_stu2_2/2WVyk5hOFFc) |
-| STU2.2 | Backend services | 10 | 0 | 0 | 0 | 0 | [5w2WhtNMfYl](https://inferno.healthit.gov/suites/smart_stu2_2/5w2WhtNMfYl) |
-| STU1 | Standalone launch | 24 | 0 | 0 | 0 | 0 | [30NbD7L94qC](https://inferno.healthit.gov/suites/smart/30NbD7L94qC) |
-| STU1 | EHR launch | 26 | 0 | 0 | 0 | 0 | [bvqZB4FDCvz](https://inferno.healthit.gov/suites/smart/bvqZB4FDCvz) |
+| Suite | Group | Run date (UTC) | Pass | Fail | Error | Skip | Omit | Inferno page |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| STU2.2 | Standalone launch | 2026-12-25 | 25 | 0 | 0 | 0 | 1 | [bdYHsaat3M5](https://inferno.healthit.gov/suites/smart_stu2_2/bdYHsaat3M5) |
+| STU2.2 | EHR launch | 2026-12-25 | 27 | 0 | 0 | 0 | 1 | [5vUFS4BfYw7](https://inferno.healthit.gov/suites/smart_stu2_2/5vUFS4BfYw7) |
+| STU2.2 | Token introspection | 2026-12-25 | 15 | 0 | 0 | 0 | 1 | [2WVyk5hOFFc](https://inferno.healthit.gov/suites/smart_stu2_2/2WVyk5hOFFc) |
+| STU2.2 | Backend services | 2026-12-25 | 10 | 0 | 0 | 0 | 0 | [5w2WhtNMfYl](https://inferno.healthit.gov/suites/smart_stu2_2/5w2WhtNMfYl) |
+| STU1 | Standalone launch | 2026-12-25 | 24 | 0 | 0 | 0 | 0 | [30NbD7L94qC](https://inferno.healthit.gov/suites/smart/30NbD7L94qC) |
+| STU1 | EHR launch | 2026-12-25 | 26 | 0 | 0 | 0 | 0 | [bvqZB4FDCvz](https://inferno.healthit.gov/suites/smart/bvqZB4FDCvz) |
 
 ### iris2
 
-| Suite | Group | Pass | Fail | Error | Skip | Omit | Inferno page |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| STU2.2 | Standalone launch | 25 | 0 | 0 | 0 | 1 | link held for review |
-| STU2.2 | EHR launch | 27 | 0 | 0 | 0 | 1 | link held for review |
-| STU2.2 | Token introspection | 15 | 0 | 0 | 0 | 1 | link held for review |
-| STU2.2 | Backend services | 10 | 0 | 0 | 0 | 0 | [eldNAaaqfrM](https://inferno.healthit.gov/suites/smart_stu2_2/eldNAaaqfrM) |
-| STU1 | Standalone launch | 24 | 0 | 0 | 0 | 0 | link held for review |
-| STU1 | EHR launch | 26 | 0 | 0 | 0 | 0 | link held for review |
+| Suite | Group | Run date (UTC) | Pass | Fail | Error | Skip | Omit | Inferno page |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| STU2.2 | Standalone launch | 2026-12-27 | 25 | 0 | 0 | 0 | 1 | [hByEuwoSIO0](https://inferno.healthit.gov/suites/smart_stu2_2/hByEuwoSIO0) |
+| STU2.2 | EHR launch | 2026-12-27 | 27 | 0 | 0 | 0 | 1 | [hByEuwoSIO0](https://inferno.healthit.gov/suites/smart_stu2_2/hByEuwoSIO0) |
+| STU2.2 | Token introspection | 2026-12-27 | 15 | 0 | 0 | 0 | 1 | [hByEuwoSIO0](https://inferno.healthit.gov/suites/smart_stu2_2/hByEuwoSIO0) |
+| STU2.2 | Backend services | 2026-12-27 | 10 | 0 | 0 | 0 | 0 | [hByEuwoSIO0](https://inferno.healthit.gov/suites/smart_stu2_2/hByEuwoSIO0) |
+| STU1 | Standalone launch | 2026-12-25 | 24 | 0 | 0 | 0 | 0 | link held for review |
+| STU1 | EHR launch | 2026-12-25 | 26 | 0 | 0 | 0 | 0 | link held for review |
 
-The iris2 groups were run three times that day, with the same scores each time.
+The four STU2.2 groups were one run of the whole suite, so they share one page.
+The client secret shown there was replaced right after the run and no longer
+works.
 
 **Replicate it on showfhir:**
 
