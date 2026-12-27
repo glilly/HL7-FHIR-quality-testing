@@ -1,7 +1,10 @@
 # Inferno results summary
 
-Status: December 26, 2026 (Eastern time). One page for what we tested, on which server, the
-score, and where to see it. All patients are synthetic.
+One page for what we tested, on which server, the score, and where to see it.
+All patients are synthetic.
+
+The US Quality Core, US Core 6.1.0 and SMART client rows are updated by our
+nightly run. A row is replaced only by a newer run in which every test passed.
 
 | Test suite | Server | Run date (UTC) | Pass | Fail | Error | Skip | Results |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
