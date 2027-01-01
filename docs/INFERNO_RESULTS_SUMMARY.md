@@ -9,13 +9,13 @@ nightly run. A row is replaced only by a newer run in which every test passed.
 | Test suite | Server | Run date (UTC) | Pass | Fail | Error | Skip | Results |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | US Quality Core v0.5.0 | showfhir | 2026-12-30 | 441 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/us_quality_core_v050/aUAiTsE9LEe) |
-| US Quality Core v0.5.0 | iris2 | 2026-12-31 | 441 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/us_quality_core_v050/6Yig4jUNvHW) |
-| US Core 6.1.0 FHIR API | showfhir | 2026-12-31 | 453 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/us_core_v610/52zmI8ZH2dt) |
+| US Quality Core v0.5.0 | iris2 | 2027-01-01 | 441 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/us_quality_core_v050/gjCmzcUeIDf) |
+| US Core 6.1.0 FHIR API | showfhir | 2027-01-01 | 453 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/us_core_v610/irx7kFzCANa) |
 | SMART App Launch STU2.2, server | showfhir | 2026-12-25 | 77 | 0 | 0 | 0 | [four pages, below](#3-smart-app-launch-server) |
 | SMART App Launch STU2.2, server | iris2 | 2026-12-27 | 77 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/smart_stu2_2/hByEuwoSIO0) |
 | SMART App Launch STU1, server | showfhir | 2026-12-25 | 50 | 0 | 0 | 0 | [two pages, below](#3-smart-app-launch-server) |
 | SMART App Launch STU1, server | iris2 | 2026-12-25 | 50 | 0 | 0 | 0 | [below](#3-smart-app-launch-server) |
-| SMART App Launch STU2.2, client | reHMP (the app under test) | 2026-12-31 | 5 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/smart_client_stu2_2/dkVCmYtt6lq), [note below](#4-smart-app-launch-client-rehmp) |
+| SMART App Launch STU2.2, client | reHMP (the app under test) | 2027-01-01 | 5 | 0 | 0 | 0 | [Inferno](https://inferno.healthit.gov/suites/smart_client_stu2_2/7WmxThV2xmE), [note below](#4-smart-app-launch-client-rehmp) |
 
 **Run dates** are the UTC dates Inferno recorded for each run, so an evening run
 in the US shows the next day. Where the results have expired, the date comes
@@ -49,7 +49,7 @@ Inferno suite: US Quality Core Server v0.5.0, FHIR API group.
 | Server | Run date (UTC) | Pass | Fail | Error | Skip | Inferno page |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | showfhir | 2026-12-30 | 441 | 0 | 0 | 0 | [aUAiTsE9LEe](https://inferno.healthit.gov/suites/us_quality_core_v050/aUAiTsE9LEe) |
-| iris2 | 2026-12-31 | 441 | 0 | 0 | 0 | [6Yig4jUNvHW](https://inferno.healthit.gov/suites/us_quality_core_v050/6Yig4jUNvHW) |
+| iris2 | 2027-01-01 | 441 | 0 | 0 | 0 | [gjCmzcUeIDf](https://inferno.healthit.gov/suites/us_quality_core_v050/gjCmzcUeIDf) |
 | devfhir | 2026-10-14 | 409 | 0 | 0 | 29 | results expired; [saved scorecard](../2026/scorecards/inferno/usquality-v050-fhirdev-fhir-zz-20261014-pass4.json) |
 
 The nightly run alternates between showfhir and iris2. Not every night was clean:
@@ -80,7 +80,7 @@ group was not part of these runs. SMART is tested separately in section 3.
 
 | Server | Version | Run date (UTC) | Pass | Fail | Error | Skip | Inferno page |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| showfhir | 6.1.0 | 2026-12-31 | 453 | 0 | 0 | 0 | [52zmI8ZH2dt](https://inferno.healthit.gov/suites/us_core_v610/52zmI8ZH2dt) |
+| showfhir | 6.1.0 | 2027-01-01 | 453 | 0 | 0 | 0 | [irx7kFzCANa](https://inferno.healthit.gov/suites/us_core_v610/irx7kFzCANa) |
 | showfhir (first full score) | 6.1.0 | 2026-11-10 | 453 | 0 | 0 | 0 | [2AdG5pwtA7Z](https://inferno.healthit.gov/suites/us_core_v610/2AdG5pwtA7Z) |
 | devfhir | 6.1.0 | 2026-09-24 | 248 | 7 | 1 | 196 | results expired; [saved scorecard](../2026/scorecards/inferno/uscore-v610-fhirdev-20260924.md) |
 | devfhir | 7.0.0 | 2026-09-24 | 248 | 10 | 1 | 261 | results expired; [saved scorecard](../2026/scorecards/inferno/uscore-v700-fhirdev-20260924.md) |
@@ -162,7 +162,7 @@ Here the roles are reversed: Inferno plays the server and tests the app.
 
 | Suite | What was tested | Run date (UTC) | Pass | Fail | Error | Skip | Inferno page |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| SMART App Launch STU2.2 Client, public client | reHMP, commit `bf79b8d` | 2026-12-31 | 5 | 0 | 0 | 0 | [dkVCmYtt6lq](https://inferno.healthit.gov/suites/smart_client_stu2_2/dkVCmYtt6lq) |
+| SMART App Launch STU2.2 Client, public client | reHMP, commit `d5fcd5b` | 2027-01-01 | 5 | 0 | 0 | 0 | [7WmxThV2xmE](https://inferno.healthit.gov/suites/smart_client_stu2_2/7WmxThV2xmE) |
 
 reHMP's own chart page ran in a headless browser. It signed in with PKCE, sent
 12 signed-in reads, and showed Inferno's test patient. There is no client secret.
